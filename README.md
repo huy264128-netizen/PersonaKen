@@ -88,4 +88,5 @@ async with ken.session("save_01") as session:
 
 - **[docs/OVERVIEW.md](docs/OVERVIEW.md)**：工程速览（1 分钟看懂全链路、四大机制、技术栈与边界）
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**：完整核心架构设计文档（SLO 预算、时序流转、5 表 SQL 蓝图与 ADR-001 ~ ADR-010）
+- **[docs/MODULES.md](docs/MODULES.md)**：平级 8 子包精确定义、依赖允许/禁止矩阵与模块协作映射
 - **可视化参考图**：[technical-reference.png](docs/assets/technical-reference.png) · [architecture-overview.png](docs/assets/architecture-overview.png) · [business-flow.png](docs/assets/business-flow.png)

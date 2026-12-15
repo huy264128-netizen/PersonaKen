@@ -63,4 +63,4 @@
 - ❌ **不做世界物理/传播仿真**：不维护地图拓扑图或消息扩散速度，仅基于扁平元数据过滤。
 - ❌ **不绑定专有门控/框架服务**：不依赖闭源决策 API 或重型 Agent 框架。
 
-> 完整表结构 SQL、SLO 量化预算、时序图与架构决策记录（ADR-001 ~ ADR-010）见 **[docs/ARCHITECTURE.md](ARCHITECTURE.md)**。
+> 完整表结构 SQL、SLO 量化预算、时序图与架构决策记录（ADR-001 ~ ADR-010）见 **[docs/ARCHITECTURE.md](ARCHITECTURE.md)**；8 个平级子包的精确职责与依赖红线见 **[docs/MODULES.md](MODULES.md)**。

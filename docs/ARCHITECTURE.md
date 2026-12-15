@@ -283,6 +283,8 @@ runtime/ ────┤                                             ├──�
 - **单测零网络**：纯领域子包全部仅依赖 `contracts`，内存 Mock 即可毫秒级跑通全量逻辑单测。
 - **外部完全主导接入与工具**：Tool 由外部直接传 Python 命名闭包函数；HTTP/WebSocket/gRPC 接入层按需在外部宿主自行封装。
 
+> 每个子包的精确职责、对外端口、允许/禁止 import 矩阵与协作映射请参阅 **[docs/MODULES.md](MODULES.md)**。
+
 ---
 
 ## 四、已拍板架构决策（ADR-001 ~ ADR-010）
