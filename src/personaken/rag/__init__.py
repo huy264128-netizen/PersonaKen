@@ -1,4 +1,4 @@
-"""Infrastructure layer: generic dual-track hybrid RAG engine (sqlite-vec + FTS5).
+"""Infrastructure layer: generic dual-track hybrid vector/FTS index store (sqlite-vec + FTS5).
 
-Dependency rule: depends only on `personaken.contracts`; physically isolated from secrets.
+Dependency rule: depends only on `personaken.types`; purely vector/index DB operations.
 """

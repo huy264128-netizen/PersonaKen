@@ -1,4 +1,4 @@
-"""Pure domain layer: active dialogue window policy and compaction-to-RAG orchestration.
+"""Domain layer: personal long-term memory recall and compaction-to-RAG lifecycle.
 
-Dependency rule: depends only on `personaken.contracts` (zero DB / I/O / SDK imports).
+Dependency rule: depends on `personaken.types`, `personaken.db`, and `personaken.rag`.
 """

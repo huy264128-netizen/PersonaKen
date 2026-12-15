@@ -346,13 +346,13 @@
 
     <!-- Sub-block 2: Flat 8-Subpackage Structure (4 Conceptual Layers) -->
     <rect x="936" y="1024" width="804" height="66" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
-    <text x="952" y="1046" class="sans card-title" fill="#3730A3">平级 8 子包（<tspan class="mono">src/personaken/</tspan> · 目录平级，逻辑分 4 层无横向耦合）</text>
-    <rect x="952" y="1056" width="122" height="24" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="1013" y="1072" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#334155">契约: contracts</text>
-    <rect x="1084" y="1056" width="248" height="24" rx="6" fill="#FFFFFF" stroke="#C4B5FD"/>
-    <text x="1208" y="1072" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6D28D9">纯领域: epistemic·memory·dialogue</text>
-    <rect x="1342" y="1056" width="234" height="24" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
-    <text x="1459" y="1072" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#1D4ED8">设施: storage·rag·adapters</text>
+    <text x="952" y="1046" class="sans card-title" fill="#3730A3">平级 8 子包（<tspan class="mono">src/personaken/</tspan> · 目录平级，逻辑分 4 层无环依赖）</text>
+    <rect x="952" y="1056" width="112" height="24" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="1008" y="1072" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#334155">类型: types</text>
+    <rect x="1074" y="1056" width="206" height="24" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+    <text x="1177" y="1072" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#1D4ED8">设施: db · rag · llm</text>
+    <rect x="1290" y="1056" width="286" height="24" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+    <text x="1433" y="1072" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#047857">业务: knowledge · memory · actor</text>
     <rect x="1586" y="1056" width="138" height="24" rx="6" fill="#FFFFFF" stroke="#A5B4FC"/>
     <text x="1655" y="1072" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#3730A3">装配: runtime</text>
 

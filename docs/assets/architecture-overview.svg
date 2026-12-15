@@ -377,14 +377,14 @@
     <rect x="38" y="1126" width="1384" height="40" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
     <text x="56" y="1150" class="sans" font-size="11.5" font-weight="700" fill="#334155">平级 8 子包 (4 层逻辑)：</text>
 
-    <rect x="218" y="1135" width="144" height="22" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
-    <text x="290" y="1150" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#334155">契约: contracts/</text>
+    <rect x="218" y="1135" width="136" height="22" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="286" y="1150" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#334155">类型: types/</text>
 
-    <rect x="374" y="1135" width="340" height="22" rx="6" fill="#F5F3FF" stroke="#DDD6FE"/>
-    <text x="544" y="1150" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6D28D9">纯领域(零I/O): epistemic/ · memory/ · dialogue/</text>
+    <rect x="366" y="1135" width="320" height="22" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="526" y="1150" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#1D4ED8">设施(正交): db/ · rag/ · llm/</text>
 
-    <rect x="726" y="1135" width="370" height="22" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
-    <text x="911" y="1150" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#1D4ED8">基础设施(I/O): storage/ · rag/ · adapters/</text>
+    <rect x="698" y="1135" width="398" height="22" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+    <text x="897" y="1150" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#047857">业务领域: knowledge/ · memory/ · actor(零DB)/</text>
 
     <rect x="1108" y="1135" width="296" height="22" rx="6" fill="#EEF2FF" stroke="#A5B4FC"/>
     <text x="1256" y="1150" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#3730A3">应用装配(对外SDK): runtime/</text>

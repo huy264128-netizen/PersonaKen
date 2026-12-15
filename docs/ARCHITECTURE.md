@@ -183,9 +183,9 @@ sequenceDiagram
 
 | 逻辑层次 | 平级子包 (`src/personaken/`) | 选定技术栈（已锁定） | 架构级核心角色 |
 | :--- | :--- | :--- | :--- |
-| **契约层** | `contracts/` | **`typing.Protocol`** + **`Pydantic v2` (`2.14.4`)** | 零内部依赖：数据契约、`DecisionTrace` 与 4 个可替换端口 |
-| **纯领域层** *(零 I/O)* | `epistemic/` · `memory/` · `dialogue/` | **Python 3.12 (`>=3.11`)** + **`asyncio`** | 认知门控策略 · 窗口水位与压缩归档策略 · 分级组装与原生闭包 Tool Loop |
-| **基础设施层** *(I/O)* | `storage/` · `rag/` · `adapters/` | **SQLite (WAL/`FTS5`)** + **`sqlite-vec` (`0.1.9`)** + **`openai` (`3.69.1`)** + 可选 **`fastembed`** | 单文件存档与 `secrets` 物理隔离 · 通用双轨 RAG · 默认 `AsyncOpenAI` 适配（可 100% 替换） |
+| **公共类型层** | `types/` | **`typing.Protocol`** + **`Pydantic v2` (`2.14.4`)** | 零内部依赖：数据契约、`DecisionTrace` 与 4 个可替换端口 |
+| **基础设施层** | `db/` · `rag/` · `llm/` | **SQLite (WAL/`FTS5`)** + **`sqlite-vec` (`0.1.9`)** + **`openai` (`3.69.1`)** + 可选 **`fastembed`** | 单文件存档与业务表 · 通用双轨向量/全文索引 · 默认 `AsyncOpenAI` 客户端（可 100% 替换），三者职责正交互不依赖 |
+| **业务领域层** | `knowledge/` · `memory/` · `actor/` | **Python 3.12 (`>=3.11`)** + **`asyncio`** + **`Pydantic v2`** *(闭包 Schema)* | 世界知识门控闭环（调 `db`/`rag`） · 个人记忆与压缩闭环（调 `db`/`rag`） · 角色演出与原生闭包 Tool 循环（仅依赖 `types`，物理零 DB 权限） |
 | **应用装配层** | `runtime/` | **`asyncio`** + **`structlog` (`26.1.0`)** + **`uv 0.13.14`** | 唯一依赖注入接线点、4 步 Fork-Join 编排与对外 Python SDK（`PersonaKen` / `Session` / `TurnHandle`） |
 
 ---
@@ -257,30 +257,37 @@ CREATE INDEX idx_dialogue_npc_active ON dialogue_messages(npc_id, archived, msg_
 
 ### 3.3 平级 8 子包布局与 4 层逻辑依赖规则
 
-目录上保持扁平平级（导入简短直观，如 `personaken.rag`、`personaken.epistemic`），逻辑上严格遵守 4 层单向无环依赖：
+目录上保持扁平平级（导入简短直观，如 `personaken.rag`、`personaken.knowledge`、`personaken.actor`），逻辑上严格遵守 4 层单向无环依赖：
 
 ```text
 src/personaken/
-├── contracts/       # 【契约层】零内部依赖：数据契约、异常与外部可替换 Protocol
-├── epistemic/       # 【纯领域层 · 零I/O】认知门控策略、状态缓存读穿与三态路由
-├── memory/          # 【纯领域层 · 零I/O】对话窗口水位判定与压缩 RAG 化策略
-├── dialogue/        # 【纯领域层 · 零I/O】分级上下文组装、流式生成与原生闭包 Tool 循环
-├── storage/         # 【基础设施层 · I/O】Per-Session SQLite 存档与 secrets 物理隔离表
-├── rag/             # 【基础设施层 · I/O】通用双轨混合检索引擎 (sqlite-vec + FTS5，不碰 secrets)
-├── adapters/        # 【基础设施层 · I/O】默认外部模型实现 (openai / 可选 fastembed)
+├── types/           # 【公共类型层】零内部依赖：数据模型、异常与外部可替换 Protocol
+├── db/              # 【基础设施层】Per-Session SQLite 存档与 4 张业务表（含 knowledge_secrets）
+├── rag/             # 【基础设施层】通用双轨混合检索引擎 (sqlite-vec + FTS5，纯索引库操作)
+├── llm/             # 【基础设施层】默认外部模型客户端 (openai / 可选 fastembed)
+├── knowledge/       # 【业务领域层】世界知识召回、认知门控与秘密回表闭环（依赖 db, rag, types）
+├── memory/          # 【业务领域层】个人长期记忆召回与上下文压缩归档闭环（依赖 db, rag, types）
+├── actor/           # 【业务领域层】角色演出：分级上下文组装、流式生成与原生闭包 Tool 循环（仅依赖 types，零 DB）
 └── runtime/         # 【应用装配层】依赖注入接线、4 步 Fork-Join 编排与对外 Python SDK
 ```
 
-依赖规则（纯领域层与基础设施层彻底平行隔离、彼此零横向耦合）：
+依赖规则（高内聚业务闭环 + 严格单向无环 DAG）：
 
 ```text
-             ┌──▶ 纯领域层 (epistemic, memory, dialogue) ──┐
-runtime/ ────┤                                             ├──▶ contracts/
-             └──▶ 基础设施层 (storage, rag, adapters)    ──┘
+                    ┌───────────────── runtime ─────────────────┐
+                    ▼                     ▼                     ▼
+                knowledge              memory                 actor
+               ┌────┴────┐           ┌────┴────┐         (物理零DB权限)
+               ▼         ▼           ▼         ▼                │
+              db        rag         db        rag               │
+               │         │           │         │                │
+               └─────────┴───────────┴─────────┴───▶ types ◀────┘
+                                                       ▲
+                                                      llm
 ```
 
-- **包级防剧透硬约束**：`dialogue`、`epistemic`、`memory` 物理上零 `sqlite3` / `openai` 依赖；`rag` 与 `storage` 彼此隔离，`rag` 物理上无法 import `storage` 中的秘密表。
-- **单测零网络**：纯领域子包全部仅依赖 `contracts`，内存 Mock 即可毫秒级跑通全量逻辑单测。
+- **包级防剧透硬约束**：`actor` 仅依赖 `types`，物理上零 `db` / `rag` / `sqlite3` 权限；`rag` 只做索引库操作，与 `db` 职责正交互不依赖；`llm` 独立隔离全部外部模型 SDK。
+- **高内聚业务模块**：`knowledge` 与 `memory` 直接依赖 `db` 与 `rag` 完整闭环各自业务，避免把查缓存、回表、压缩归档拆碎塞进 `runtime`；测试可直接基于 SQLite `:memory:` 毫秒级跑通。
 - **外部完全主导接入与工具**：Tool 由外部直接传 Python 命名闭包函数；HTTP/WebSocket/gRPC 接入层按需在外部宿主自行封装。
 
 > 每个子包的精确职责、对外端口、允许/禁止 import 矩阵与协作映射请参阅 **[docs/MODULES.md](MODULES.md)**。

@@ -68,10 +68,10 @@ async with ken.session("save_01") as session:
 - **可选依赖（仅 1 个）**：`[local-embed]`：`fastembed`（本地离线 ONNX Embedding）
 - **四类可插拔模型角色**（全经内部 `Protocol` 解耦，外部可 100% 替换，默认 `AsyncOpenAI` 适配云端或本地 vLLM/Ollama/llama.cpp）：Embedding / 认知门控（轻量模型）/ 后台压缩（复用轻量模型）/ 角色对话生成（主力模型）
 - **平级 8 子包 · 4 层逻辑分层（`src/personaken/`）**：
-  - 契约层：`contracts/`（零内部依赖：数据模型与 `Protocol` 端口）
-  - 纯领域层（零 I/O）：`epistemic/` · `memory/` · `dialogue/`
-  - 基础设施层（I/O 与外部实现）：`storage/` · `rag/` · `adapters/`
-  - 应用装配层：`runtime/`（组合领域与基础设施，对外暴露 Python SDK）
+  - 公共类型层：`types/`（零内部依赖：数据模型与 `Protocol` 端口）
+  - 基础设施层：`db/` · `rag/` · `llm/`（SQLite 存档与业务表 · 通用双轨 RAG · 默认 `AsyncOpenAI` / 可选 `fastembed`，彼此零耦合）
+  - 业务领域层：`knowledge/` · `memory/` · `actor/`（世界知识门控闭环 · 个人记忆与压缩闭环 · 物理零 DB 权限角色演出与闭包 Tool 循环）
+  - 应用装配层：`runtime/`（组合各模块并对外暴露 Python SDK）
 
 ---
 
