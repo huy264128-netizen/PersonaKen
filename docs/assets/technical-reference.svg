@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1240" viewBox="0 0 1800 1240">
+  <defs>
+    <style>
+      .sans { font-family: "Noto Sans CJK SC", "Noto Sans", sans-serif; }
+      .mono { font-family: "Maple Mono NF CN", "JetBrains Mono", monospace; }
+      .title { font-size: 26px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13.5px; font-weight: 500; fill: #475569; }
+      .sec-num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+      .sec-title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .card-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .body { font-size: 11.5px; font-weight: 400; fill: #334155; }
+      .muted { font-size: 10.5px; font-weight: 400; fill: #64748B; }
+      .badge { font-size: 10.8px; font-weight: 700; }
+      .code { font-family: "Maple Mono NF CN", "JetBrains Mono", monospace; font-size: 11.8px; }
+    </style>
+
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1" fill="#CBD5E1" opacity="0.45"/>
+    </pattern>
+
+    <filter id="shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1800" height="1240" fill="#F8FAFC"/>
+  <rect width="1800" height="1240" fill="url(#dots)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <rect x="40" y="26" width="7" height="54" rx="3.5" fill="#4F46E5"/>
+  <text x="62" y="51" class="sans title">PersonaKen <tspan class="mono" font-size="19" fill="#4F46E5">(personaken)</tspan> — 技术架构参考图</text>
+  <text x="62" y="75" class="sans subtitle">面向实时游戏的纯 Python 异步 NPC 认知隔离与通用双轨 RAG 运行时库 · 一页讲清「核心机制 / 数据边界 / 并发流程 / 接入方式 / 技术栈与边界」</text>
+
+  <!-- Top KPI Pills -->
+  <rect x="1186" y="34" width="132" height="30" rx="15" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="1252" y="53" text-anchor="middle" class="mono badge" fill="#BE123C">0% BLOCK 泄漏</text>
+
+  <rect x="1330" y="34" width="132" height="30" rx="15" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="1396" y="53" text-anchor="middle" class="mono badge" fill="#047857">Hit 0ms 门控</text>
+
+  <rect x="1474" y="34" width="136" height="30" rx="15" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="1542" y="53" text-anchor="middle" class="mono badge" fill="#1D4ED8">5 表 + 1 套虚表</text>
+
+  <rect x="1622" y="34" width="138" height="30" rx="15" fill="#EEF2FF" stroke="#A5B4FC"/>
+  <text x="1691" y="53" text-anchor="middle" class="mono badge" fill="#4338CA">仅 4 核心依赖</text>
+
+  <!-- ==================== PANEL 1 (TOP-LEFT): CORE ARCHITECTURE PILLARS ==================== -->
+  <g id="panel-1" filter="url(#shadow)">
+    <rect x="40" y="108" width="844" height="332" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <rect x="60" y="126" width="28" height="24" rx="7" fill="#4F46E5"/>
+    <text x="74" y="142" text-anchor="middle" class="mono sec-num">01</text>
+    <text x="100" y="144" class="sans sec-title">核心架构机制与硬不变量（Core Mechanisms &amp; Invariants）</text>
+
+    <!-- 2x2 Clean Architecture Pillar Grid -->
+    <!-- Card 1: Physical Isolation -->
+    <rect x="60" y="166" width="394" height="120" rx="11" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.3"/>
+    <rect x="74" y="178" width="114" height="20" rx="10" fill="#059669"/>
+    <text x="131" y="192" text-anchor="middle" class="sans badge" fill="#FFFFFF">① 物理级认知隔离</text>
+    <text x="74" y="218" class="sans card-title" fill="#065F46">表层检索与深层正文分表强隔离</text>
+    <text x="74" y="239" class="sans body" fill="#047857">• <tspan class="mono">rag_documents</tspan> 仅存 ~40 tok 表层摘要，不碰正文</text>
+    <text x="74" y="258" class="sans body" fill="#047857">• 对话层无 DB 连接，<tspan class="mono" font-weight="700">BLOCK</tspan> 条目 0% 进入上下文</text>
+    <text x="74" y="276" class="sans muted" fill="#059669">• 门控超时/异常采用 Fail-Closed（本轮降级不落盘）</text>
+
+    <!-- Card 2: Unified Tier State -->
+    <rect x="470" y="166" width="394" height="120" rx="11" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.3"/>
+    <rect x="484" y="178" width="128" height="20" rx="10" fill="#D97706"/>
+    <text x="548" y="192" text-anchor="middle" class="sans badge" fill="#FFFFFF">② 统一 tier 状态表</text>
+    <text x="484" y="218" class="sans card-title" fill="#92400E">一张表统管缓存、显式秘密与后天习得</text>
+    <text x="484" y="239" class="sans body" fill="#78350F">• 主键 <tspan class="mono">(npc_id, fact_id) -&gt; tier</tspan>，不区分来源</text>
+    <text x="484" y="258" class="sans body" fill="#78350F">• 命中 <tspan class="mono" font-weight="700">0ms</tspan> 直读跳过门控；仅首次 Miss 并发评估</text>
+    <text x="484" y="276" class="sans muted" fill="#B45309">• 显式声明/后天习得由宿主直接 UPSERT 改 tier</text>
+
+    <!-- Card 3: Compaction-to-RAG -->
+    <rect x="60" y="302" width="394" height="120" rx="11" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+    <rect x="74" y="314" width="136" height="20" rx="10" fill="#0D9488"/>
+    <text x="142" y="328" text-anchor="middle" class="sans badge" fill="#FFFFFF">③ 压缩顺便 RAG 化</text>
+    <text x="74" y="354" class="sans card-title" fill="#0F766E">单次异步 Call 完成事件切割与长期归档</text>
+    <text x="74" y="375" class="sans body" fill="#115E59">• 窗口超限时后台 1 次 Call：按事件切割 + 滤闲聊</text>
+    <text x="74" y="394" class="sans body" fill="#115E59">• 推进已完结游标 + 轻量 <tspan class="mono">ADD/UPDATE</tspan> 入 <tspan class="mono">npc_memory</tspan></text>
+    <text x="74" y="412" class="sans muted" fill="#0F766E">• 私有免门控直通；玩家撒谎绝不污染客观 world 库</text>
+
+    <!-- Card 4: Native Tool Loop & Pure Python -->
+    <rect x="470" y="302" width="394" height="120" rx="11" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.3"/>
+    <rect x="484" y="314" width="142" height="20" rx="10" fill="#4F46E5"/>
+    <text x="555" y="328" text-anchor="middle" class="sans badge" fill="#FFFFFF">④ 原生闭包 Tool 闭环</text>
+    <text x="484" y="354" class="sans card-title" fill="#312E81">纯 Python 进程内调用，业务主权归外部</text>
+    <text x="484" y="375" class="sans body" fill="#3730A3">• <tspan class="mono">tools</tspan> 直接接收外部 Python 命名函数/闭包</text>
+    <text x="484" y="394" class="sans body" fill="#3730A3">• 原生先 <tspan class="mono">tool_calls</tspan>，合法性全在闭包回应中解决</text>
+    <text x="484" y="412" class="sans muted" fill="#4338CA">• 同步/异步通吃，多工具进程内 asyncio.gather 并发</text>
+  </g>
+
+  <!-- ==================== PANEL 2 (TOP-RIGHT): DATA MODEL & ISOLATION ==================== -->
+  <g id="panel-2" filter="url(#shadow)">
+    <rect x="916" y="108" width="844" height="332" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <rect x="936" y="126" width="28" height="24" rx="7" fill="#0F172A"/>
+    <text x="950" y="142" text-anchor="middle" class="mono sec-num">02</text>
+    <text x="976" y="144" class="sans sec-title">单文件存档数据边界（<tspan class="mono" font-size="14" fill="#4F46E5">session_id -&gt; {session_id}.db</tspan>）</text>
+    <rect x="1552" y="126" width="188" height="24" rx="12" fill="#F1F5F9"/>
+    <text x="1646" y="142" text-anchor="middle" class="mono badge" fill="#334155">SQLite WAL · 存档=拷文件</text>
+
+    <!-- Left half of Panel 2: RAG Table + RED WALL + Secrets Table -->
+    <rect x="936" y="166" width="404" height="122" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+    <text x="950" y="186" class="mono card-title" fill="#1D4ED8">1. rag_documents</text>
+    <text x="1096" y="186" class="sans badge" fill="#2563EB">单套虚表：vec + FTS5</text>
+    <text x="950" y="207" class="sans body" fill="#1E40AF">• <tspan class="mono" font-weight="700">namespace='world'</tspan>：仅存 ~40 tok 表层摘要 + 扁平元数据</text>
+    <text x="950" y="226" class="sans body" fill="#0F766E">• <tspan class="mono" font-weight="700">namespace='npc_memory'</tspan>：按 <tspan class="mono">owner_npc_id</tspan> 严格私有隔离</text>
+    <text x="950" y="245" class="sans muted">• 预过滤 <tspan class="mono">rowid IN (...)</tspan> 防止世界与个人记忆相互挤压</text>
+    <rect x="950" y="256" width="174" height="22" rx="5" fill="#FFFFFF" stroke="#BFDBFE"/>
+    <text x="1037" y="271" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#1D4ED8">vec_rag_docs (sqlite-vec)</text>
+    <rect x="1136" y="256" width="186" height="22" rx="5" fill="#FFFFFF" stroke="#BFDBFE"/>
+    <text x="1229" y="271" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#1D4ED8">fts_rag_docs (FTS5 BM25)</text>
+
+    <!-- RED PHYSICAL ISOLATION WALL -->
+    <line x1="936" y1="306" x2="1340" y2="306" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="7,4"/>
+    <rect x="980" y="294" width="316" height="24" rx="12" fill="#FFF1F2" stroke="#FB7185" stroke-width="1.2"/>
+    <text x="1138" y="310" text-anchor="middle" class="sans badge" fill="#BE123C">物理隔离墙 · RAG 与门控层严禁越界访问下方</text>
+
+    <!-- Secrets Table -->
+    <rect x="936" y="328" width="404" height="94" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+    <text x="950" y="349" class="mono card-title" fill="#047857">2. knowledge_secrets</text>
+    <text x="1134" y="349" class="sans badge" fill="#059669">深层设定正文隔离区</text>
+    <text x="950" y="370" class="mono body" font-size="11">fact_id (PK/FK) -&gt; secret_content</text>
+    <text x="950" y="390" class="sans body" fill="#065F46">• 唯一合法读取路径：轨 A 最终判定 <tspan class="mono" font-weight="700">tier == ALLOW</tspan></text>
+    <text x="950" y="408" class="sans muted" fill="#047857">• 单次 SQL <tspan class="mono">IN (...)</tspan> 批量按主键回表</text>
+
+    <!-- Right half of Panel 2: State + Profiles + Dialogue -->
+    <rect x="1362" y="166" width="378" height="90" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="1376" y="186" class="mono card-title" fill="#B45309">3. npc_epistemic_state</text>
+    <text x="1564" y="186" class="sans badge" fill="#D97706">统一 tier 状态表</text>
+    <text x="1376" y="206" class="mono body" font-size="11">(npc_id, fact_id) -&gt; tier, confidence</text>
+    <text x="1376" y="225" class="sans body" fill="#92400E">• 不区分来源：统管门控缓存 / 显式秘密 / 后天习得</text>
+    <text x="1376" y="243" class="sans muted" fill="#B45309">• 命中 0ms 直读；Fail-Closed 超时降级不落盘</text>
+
+    <rect x="1362" y="268" width="378" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="1376" y="288" class="mono card-title" fill="#334155">4. npc_profiles</text>
+    <text x="1504" y="288" class="sans badge" fill="#64748B">双层角色画像</text>
+    <text x="1376" y="308" class="sans body">• <tspan class="mono">cognitive_profile</tspan> (~100 tok 喂门控)</text>
+    <text x="1376" y="324" class="sans body">• <tspan class="mono">persona_prompt</tspan> (完整表演人设喂对话)</text>
+
+    <rect x="1362" y="346" width="378" height="76" rx="10" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.3"/>
+    <text x="1376" y="366" class="mono card-title" fill="#0F766E">5. dialogue_messages</text>
+    <text x="1552" y="366" class="sans badge" fill="#0D9488">活跃短期窗口</text>
+    <text x="1376" y="386" class="sans body" fill="#115E59">• 未归档原文 (<tspan class="mono">archived=0</tspan>)，玩家撒谎短期留存于此</text>
+    <text x="1376" y="405" class="sans muted" fill="#0F766E">• 窗口超限 → 后台压缩归档 (<tspan class="mono">archived=1</tspan>) 写回表 1</text>
+  </g>
+
+  <!-- ==================== PANEL 3 (MIDDLE FULL-WIDTH): 4-STEP FORK-JOIN PIPELINE ==================== -->
+  <g id="panel-3" filter="url(#shadow)">
+    <rect x="40" y="466" width="1720" height="366" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <rect x="60" y="484" width="28" height="24" rx="7" fill="#2563EB"/>
+    <text x="74" y="500" text-anchor="middle" class="mono sec-num">03</text>
+    <text x="100" y="502" class="sans sec-title">一轮对话如何并发执行？（4 步 Fork-Join 流水线 · 看图 30 秒讲清）</text>
+    <rect x="1484" y="484" width="256" height="24" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="1612" y="500" text-anchor="middle" class="mono badge" fill="#4338CA">目标 TTFT &lt; 800ms (全命中 &lt; 450ms)</text>
+
+    <!-- STEP 1 CARD -->
+    <rect x="60" y="528" width="224" height="282" rx="12" fill="#F8FAFC" stroke="#6366F1" stroke-width="1.4"/>
+    <rect x="76" y="544" width="70" height="22" rx="11" fill="#4F46E5"/>
+    <text x="111" y="559" text-anchor="middle" class="mono badge" fill="#FFFFFF">STEP 1</text>
+    <text x="76" y="588" class="sans card-title" fill="#312E81">切库 &amp; 共享嵌入</text>
+    <text x="76" y="614" class="sans body">1. 按 <tspan class="mono" font-weight="700">session_id</tspan> 连入</text>
+    <text x="76" y="633" class="mono body" fill="#4338CA">   {session_id}.db</text>
+    <text x="76" y="658" class="sans body">2. 读取活跃对话窗口</text>
+    <text x="76" y="677" class="sans body">   拼接本轮玩家发言</text>
+    <text x="76" y="704" class="sans body" font-weight="700" fill="#4338CA">3. 仅算 1 次共享向量</text>
+    <text x="76" y="724" class="sans muted">   (零 Query 改写跳数)</text>
+    <rect x="76" y="750" width="192" height="44" rx="8" fill="#EEF2FF"/>
+    <text x="86" y="768" class="sans muted" fill="#3730A3" font-weight="700">共享给右侧双轨复用</text>
+    <text x="86" y="785" class="mono muted" fill="#4F46E5">world + npc_memory</text>
+
+    <!-- Arrow 1 -> FORK -->
+    <line x1="284" y1="669" x2="314" y2="669" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+
+    <!-- FORK BAR -->
+    <rect x="318" y="528" width="24" height="282" rx="12" fill="#4F46E5"/>
+    <text x="330" y="644" text-anchor="middle" class="sans badge" fill="#FFFFFF">并</text>
+    <text x="330" y="662" text-anchor="middle" class="sans badge" fill="#FFFFFF">行</text>
+    <text x="330" y="680" text-anchor="middle" class="sans badge" fill="#FFFFFF">扇</text>
+    <text x="330" y="698" text-anchor="middle" class="sans badge" fill="#FFFFFF">出</text>
+
+    <!-- STEP 2: 3 PARALLEL SWIMLANES -->
+    <line x1="342" y1="588" x2="368" y2="588" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <line x1="342" y1="686" x2="368" y2="686" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+    <line x1="342" y1="766" x2="368" y2="766" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+    <!-- Swimlane A: World -->
+    <rect x="372" y="528" width="548" height="122" rx="12" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="386" y="540" width="138" height="20" rx="10" fill="#2563EB"/>
+    <text x="455" y="554" text-anchor="middle" class="sans badge" fill="#FFFFFF">STEP 2A · 世界知识轨</text>
+    <text x="536" y="554" class="sans muted" fill="#1D4ED8">扁平过滤 → rag(world) 仅拿 ~40 tok 摘要 → 查状态表</text>
+
+    <rect x="386" y="569" width="166" height="68" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+    <text x="396" y="587" class="sans badge" fill="#047857">Hit：0ms 直读 tier</text>
+    <text x="396" y="605" class="sans muted">含缓存 / 显式 / 后天改</text>
+    <text x="396" y="623" class="sans muted" fill="#B45309">Miss：TaskGroup 并发打分</text>
+
+    <line x1="552" y1="603" x2="574" y2="603" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+    <rect x="578" y="569" width="102" height="68" rx="8" fill="#FFF1F2" stroke="#FB7185"/>
+    <text x="588" y="588" class="mono badge" fill="#BE123C">BLOCK</text>
+    <text x="588" y="605" class="sans muted" fill="#9F1239">✕ 物理丢弃</text>
+    <text x="588" y="622" class="sans muted">0 tok 进下游</text>
+
+    <rect x="690" y="569" width="104" height="68" rx="8" fill="#FEFCE8" stroke="#EAB308"/>
+    <text x="700" y="588" class="mono badge" fill="#A16207">RUMOR</text>
+    <text x="700" y="605" class="sans muted" fill="#854D0E">仅放表层摘要</text>
+    <text x="700" y="622" class="sans muted">[模糊传闻]</text>
+
+    <rect x="804" y="569" width="104" height="68" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+    <text x="814" y="588" class="mono badge" fill="#047857">ALLOW</text>
+    <text x="814" y="605" class="sans muted" fill="#065F46">主键批量回表</text>
+    <text x="814" y="622" class="sans muted">[确凿真相]</text>
+
+    <!-- Swimlane B: Profiles -->
+    <rect x="372" y="662" width="548" height="48" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+    <rect x="386" y="676" width="138" height="20" rx="10" fill="#475569"/>
+    <text x="455" y="690" text-anchor="middle" class="sans badge" fill="#FFFFFF">STEP 2B · 人设加载轨</text>
+    <text x="536" y="690" class="sans body">并行读 <tspan class="mono">npc_profiles.persona_prompt</tspan> + 外部闭包签名 (<tspan class="mono">&lt;2ms</tspan>)</text>
+
+    <!-- Swimlane C: Personal Memory -->
+    <rect x="372" y="722" width="548" height="88" rx="12" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.4"/>
+    <rect x="386" y="735" width="138" height="20" rx="10" fill="#0D9488"/>
+    <text x="455" y="749" text-anchor="middle" class="sans badge" fill="#FFFFFF">STEP 2C · 个人记忆轨</text>
+    <text x="536" y="749" class="sans badge" fill="#0F766E">免认知门控 · 并行直通 (&lt;10ms)</text>
+    <text x="386" y="775" class="sans body" fill="#115E59">• <tspan class="mono" font-weight="700">rag(npc_memory, owner=npc_id)</tspan>：vec + FTS5 叠加 Recency &amp; Importance</text>
+    <text x="386" y="795" class="sans muted" fill="#0F766E">• 承载角色亲身经历与压缩归档记忆（含过往谎言），与世界客观真相在上下文中分槽隔离</text>
+
+    <!-- Arrows to JOIN -->
+    <line x1="920" y1="603" x2="946" y2="603" stroke="#059669" stroke-width="2" marker-end="url(#arr-emerald)"/>
+    <line x1="920" y1="686" x2="946" y2="686" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+    <line x1="920" y1="766" x2="946" y2="766" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+    <!-- JOIN BAR -->
+    <rect x="950" y="528" width="24" height="282" rx="12" fill="#7C3AED"/>
+    <text x="962" y="644" text-anchor="middle" class="sans badge" fill="#FFFFFF">汇</text>
+    <text x="962" y="662" text-anchor="middle" class="sans badge" fill="#FFFFFF">聚</text>
+    <text x="962" y="680" text-anchor="middle" class="sans badge" fill="#FFFFFF">同</text>
+    <text x="962" y="698" text-anchor="middle" class="sans badge" fill="#FFFFFF">步</text>
+
+    <line x1="974" y1="669" x2="1004" y2="669" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arr-violet)"/>
+
+    <!-- STEP 3 CARD: DIALOGUE + NATIVE TOOL LOOP -->
+    <rect x="1008" y="528" width="374" height="282" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <rect x="1024" y="544" width="70" height="22" rx="11" fill="#7C3AED"/>
+    <text x="1059" y="559" text-anchor="middle" class="mono badge" fill="#FFFFFF">STEP 3</text>
+    <text x="1104" y="560" class="sans card-title" fill="#5B21B6">角色对话生成 (原生 Tool Loop)</text>
+
+    <rect x="1024" y="578" width="342" height="58" rx="8" fill="#FFFFFF" stroke="#C4B5FD"/>
+    <text x="1036" y="597" class="sans badge" fill="#5B21B6">分级上下文组装（无 DB 权限 · BLOCK 不存在）</text>
+    <text x="1036" y="618" class="sans body">[人设] + [活跃窗] + [个人记忆] + [确凿/传闻] + [Tools]</text>
+
+    <rect x="1024" y="648" width="342" height="62" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.3"/>
+    <text x="1036" y="668" class="mono badge" fill="#6D28D9">openai.AsyncOpenAI (Protocol 可替换)</text>
+    <text x="1036" y="689" class="sans body">• 纯对话：首包即流式输出（零额外往返）</text>
+    <text x="1036" y="704" class="sans muted">• 触发 tool_calls → 直接走下方外部闭包回调</text>
+
+    <rect x="1024" y="722" width="342" height="74" rx="8" fill="#1E293B"/>
+    <text x="1036" y="743" class="mono badge" fill="#FDE68A">EXTERNAL PYTHON CLOSURE TOOLS</text>
+    <text x="1036" y="764" class="sans" font-size="11" fill="#E2E8F0">• 进程内 <tspan class="mono" fill="#A5B4FC">asyncio.gather</tspan> 并发调外部闭包函数</text>
+    <text x="1036" y="783" class="sans" font-size="11" fill="#6EE7B7">• 合法性全在闭包回应 <tspan class="mono">role="tool"</tspan> 解决并回注模型</text>
+
+    <!-- Arrow 3 -> 4 -->
+    <line x1="1382" y1="669" x2="1414" y2="669" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+
+    <!-- STEP 4 CARD: PARALLEL FINISH & ASYNC COMPACTION -->
+    <rect x="1418" y="528" width="322" height="282" rx="12" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.5"/>
+    <rect x="1434" y="544" width="70" height="22" rx="11" fill="#0D9488"/>
+    <text x="1469" y="559" text-anchor="middle" class="mono badge" fill="#FFFFFF">STEP 4</text>
+    <text x="1514" y="560" class="sans card-title" fill="#0F766E">并行收尾 &amp; 压缩 RAG 化</text>
+
+    <rect x="1434" y="578" width="290" height="72" rx="8" fill="#1E293B"/>
+    <text x="1446" y="598" class="mono badge" fill="#C4B5FD">① 主路径：实时流返回宿主</text>
+    <text x="1446" y="618" class="sans" font-size="11" fill="#E2E8F0">• <tspan class="mono">AsyncIterator</tspan> 逐 Token 吐字</text>
+    <text x="1446" y="636" class="sans" font-size="11" fill="#6EE7B7">• 附带 <tspan class="mono">DecisionTrace</tspan>（零等落盘）</text>
+
+    <rect x="1434" y="662" width="290" height="134" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-dasharray="5,3"/>
+    <text x="1446" y="683" class="sans badge" fill="#0F766E">② 后台异步：落盘 + 压缩顺便 RAG 化</text>
+    <text x="1446" y="704" class="sans body" fill="#115E59">• 追加写回 <tspan class="mono">dialogue_messages</tspan></text>
+    <text x="1446" y="724" class="sans body" fill="#115E59">• 若窗口超限 → 轻量模型 <tspan font-weight="700">1 次 Call</tspan>：</text>
+    <text x="1446" y="743" class="sans muted">  按原子事件切割 + 滤闲聊 + 推进游标</text>
+    <text x="1446" y="761" class="sans muted">  + 预捞旧记忆做轻量 ADD/UPDATE</text>
+    <text x="1446" y="782" class="sans body" fill="#0F766E" font-weight="700">→ 写回 rag(npc_memory) 供下轮召回</text>
+  </g>
+
+  <!-- ==================== PANEL 4 (BOTTOM-LEFT): PYTHONIC API EXAMPLE ==================== -->
+  <g id="panel-4" filter="url(#shadow)">
+    <rect x="40" y="860" width="844" height="346" rx="16" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+    <rect x="60" y="878" width="28" height="24" rx="7" fill="#6366F1"/>
+    <text x="74" y="894" text-anchor="middle" class="mono sec-num">04</text>
+    <text x="100" y="896" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">Pythonic 接入参考（直接传闭包函数 · 10 行上手）</text>
+    <rect x="708" y="878" width="156" height="24" rx="12" fill="#1E293B"/>
+    <text x="786" y="894" text-anchor="middle" class="mono badge" fill="#93C5FD">Pure Python Async</text>
+
+    <!-- Syntax-highlighted code block (xml:space="preserve" keeps exact spaces!) -->
+    <g xml:space="preserve">
+      <text x="64" y="932" class="code" fill="#94A3B8"># 1. 外部闭包工具：直接捕获游戏世界对象，一切合法性校验在函数内部解决</text>
+      <text x="64" y="954" class="code" fill="#E2E8F0"><tspan fill="#C084FC">async def</tspan> <tspan fill="#60A5FA">give_item</tspan>(item_id: <tspan fill="#34D399">str</tspan>, qty: <tspan fill="#34D399">int</tspan> = <tspan fill="#FBBF24">1</tspan>) -&gt; <tspan fill="#34D399">dict</tspan>:</text>
+      <text x="64" y="974" class="code" fill="#86EFAC">    """将指定物品交给玩家。"""</text>
+      <text x="64" y="994" class="code" fill="#E2E8F0">    <tspan fill="#C084FC">if not</tspan> world.has_item(<tspan fill="#86EFAC">"innkeeper"</tspan>, item_id, qty):</text>
+      <text x="64" y="1014" class="code" fill="#E2E8F0">        <tspan fill="#C084FC">return</tspan> {<tspan fill="#86EFAC">"ok"</tspan>: <tspan fill="#FBBF24">False</tspan>, <tspan fill="#86EFAC">"reason"</tspan>: <tspan fill="#86EFAC">"背包里没有该物品"</tspan>}</text>
+      <text x="64" y="1034" class="code" fill="#E2E8F0">    world.transfer(<tspan fill="#86EFAC">"innkeeper"</tspan>, <tspan fill="#86EFAC">"player"</tspan>, item_id, qty); <tspan fill="#C084FC">return</tspan> {<tspan fill="#86EFAC">"ok"</tspan>: <tspan fill="#FBBF24">True</tspan>}</text>
+
+      <text x="64" y="1064" class="code" fill="#94A3B8"># 2. 打开存档 session_id，写入认知状态并发起实时流式对话</text>
+      <text x="64" y="1086" class="code" fill="#E2E8F0"><tspan fill="#C084FC">async with</tspan> ken.session(<tspan fill="#86EFAC">"save_01"</tspan>) <tspan fill="#C084FC">as</tspan> session:</text>
+      <text x="64" y="1106" class="code" fill="#E2E8F0">    <tspan fill="#C084FC">await</tspan> session.set_tier(<tspan fill="#86EFAC">"innkeeper"</tspan>, <tspan fill="#86EFAC">"evt_fire_01"</tspan>, Tier.ALLOW, tick=<tspan fill="#FBBF24">101</tspan>)</text>
+      <text x="64" y="1126" class="code" fill="#E2E8F0">    turn = session.chat(<tspan fill="#86EFAC">"innkeeper"</tspan>, <tspan fill="#86EFAC">"昨晚火灾怎么回事？把钥匙给我"</tspan>, tick=<tspan fill="#FBBF24">105</tspan>, tools=[give_item])</text>
+      <text x="64" y="1146" class="code" fill="#E2E8F0">    <tspan fill="#C084FC">async for</tspan> token <tspan fill="#C084FC">in</tspan> turn.stream(): render(token)   <tspan fill="#94A3B8"># 实时逐字流</tspan></text>
+      <text x="64" y="1166" class="code" fill="#E2E8F0">    res = <tspan fill="#C084FC">await</tspan> turn.result()                           <tspan fill="#94A3B8"># res.text + res.trace (全链路审计)</tspan></text>
+      <text x="64" y="1188" class="code" fill="#64748B"># 存档分叉：await ken.fork_session("save_01", "save_02")  (SQLite Online Backup 原子热拷贝)</text>
+    </g>
+  </g>
+
+  <!-- ==================== PANEL 5 (BOTTOM-RIGHT): STACK, MODULES & NON-GOALS ==================== -->
+  <g id="panel-5" filter="url(#shadow)">
+    <rect x="916" y="860" width="844" height="346" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <rect x="936" y="878" width="28" height="24" rx="7" fill="#0D9488"/>
+    <text x="950" y="894" text-anchor="middle" class="mono sec-num">05</text>
+    <text x="976" y="896" class="sans sec-title">极简技术栈、Hexagonal 包分层与明确边界 (Non-Goals)</text>
+
+    <!-- Sub-block 1: Dependencies & Models -->
+    <rect x="936" y="916" width="804" height="94" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="952" y="938" class="sans card-title" fill="#1E293B">核心依赖（仅 4 个，零外置数据库 / 零重型框架）</text>
+    <text x="952" y="960" class="sans body">• <tspan class="mono" font-weight="700" fill="#1D4ED8">sqlite-vec</tspan> (+ 标准库 <tspan class="mono">sqlite3</tspan> WAL/FTS5)   • <tspan class="mono" font-weight="700" fill="#047857">openai</tspan> (<tspan class="mono">AsyncOpenAI</tspan> 门控/对话/压缩)</text>
+    <text x="952" y="980" class="sans body">• <tspan class="mono" font-weight="700" fill="#6D28D9">pydantic v2</tspan> (仅守边界：LLM JSON 解析 / 闭包抽 Schema / Trace)   • <tspan class="mono" font-weight="700" fill="#334155">structlog</tspan> (审计日志)</text>
+    <text x="952" y="999" class="sans muted">可选扩展：[local-embed] <tspan class="mono">fastembed</tspan> (本地 ONNX 嵌入)  |  模型槽位（全部配置注入）：Embedding · 轻量门控/压缩 · 主力对话</text>
+
+    <!-- Sub-block 2: Flat 8-Subpackage Structure (4 Conceptual Layers) -->
+    <rect x="936" y="1024" width="804" height="66" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="952" y="1046" class="sans card-title" fill="#3730A3">平级 8 子包（<tspan class="mono">src/personaken/</tspan> · 目录平级，逻辑分 4 层无横向耦合）</text>
+    <rect x="952" y="1056" width="122" height="24" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="1013" y="1072" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#334155">契约: contracts</text>
+    <rect x="1084" y="1056" width="248" height="24" rx="6" fill="#FFFFFF" stroke="#C4B5FD"/>
+    <text x="1208" y="1072" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6D28D9">纯领域: epistemic·memory·dialogue</text>
+    <rect x="1342" y="1056" width="234" height="24" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+    <text x="1459" y="1072" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#1D4ED8">设施: storage·rag·adapters</text>
+    <rect x="1586" y="1056" width="138" height="24" rx="6" fill="#FFFFFF" stroke="#A5B4FC"/>
+    <text x="1655" y="1072" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#3730A3">装配: runtime</text>
+
+    <!-- Sub-block 3: Non-Goals -->
+    <rect x="936" y="1104" width="804" height="86" rx="10" fill="#FFF1F2" stroke="#FDA4AF"/>
+    <text x="952" y="1126" class="sans card-title" fill="#9F1239">明确边界（Non-Goals — 刻意不做，保持架构纯粹）</text>
+    <text x="952" y="1149" class="sans body" fill="#881337">✕ <tspan font-weight="700">不内置网络接入层</tspan>：无 FastAPI / HTTP / WS 服务端，跨进程或网络网关由外部宿主自行封装</text>
+    <text x="952" y="1169" class="sans body" fill="#881337">✕ <tspan font-weight="700">不管 Tool 业务合法性</tspan>：不查库存 / 数值限幅 / 状态机 / 调用上限，全归外部闭包与 <tspan class="mono">role="tool"</tspan> 回应</text>
+    <text x="952" y="1184" class="sans muted" fill="#BE123C">✕ 不做地图拓扑与消息传播仿真  ·  ✕ 不绑定 LangChain / LiteLLM / 专有门控服务 / 外置向量库或图数据库</text>
+  </g>
+
+</svg>
