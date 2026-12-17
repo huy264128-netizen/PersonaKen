@@ -19,6 +19,8 @@ htmlcov/
 # Local secrets & runtime SQLite session databases
 .env
 .env.*
+!.env.shell
+
 *.db
 *.db-wal
 *.db-shm
@@ -27,3 +29,4 @@ htmlcov/
 .DS_Store
 .idea/
 .vscode/
+

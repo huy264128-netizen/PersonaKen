@@ -12,6 +12,7 @@ dependencies = [
     "sqlite-vec>=0.1.6",
     "openai>=1.60",
     "structlog>=24.4",
+    "python-dotenv>=1.2.4",
 ]
 
 [project.optional-dependencies]
